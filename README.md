@@ -17,6 +17,7 @@ Put the `.litemod` from Releases into the `mods` folder of a 1.12.2 LiteLoader i
 
 You need a Java 8 JDK.
 
+    chmod +x gradlew
     JAVA_HOME=/usr/lib/jvm/java-8-openjdk ./gradlew build
 
 The result is in `build/libs/`.
