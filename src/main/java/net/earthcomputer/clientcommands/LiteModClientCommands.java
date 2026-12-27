@@ -13,14 +13,13 @@ import net.earthcomputer.clientcommands.command.ReplyCommand;
 import net.earthcomputer.clientcommands.command.TimeCommand;
 import net.earthcomputer.clientcommands.command.WeatherCommand;
 import net.earthcomputer.clientcommands.cracker.EnchantCracker;
-import net.earthcomputer.clientcommands.fishing.FishingPredictor;
+import net.earthcomputer.clientcommands.fishing.FishingCracker;
 import net.earthcomputer.clientcommands.task.TaskManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.INetHandler;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.SPacketChangeGameState;
 import net.minecraft.network.play.server.SPacketChat;
-import net.minecraft.network.play.server.SPacketSoundEffect;
 import net.minecraft.network.play.server.SPacketSpawnObject;
 import net.minecraft.network.play.server.SPacketTimeUpdate;
 
@@ -48,7 +47,7 @@ public class LiteModClientCommands implements OutboundChatFilter, Tickable, Pack
     @Override
     public List<Class<? extends Packet<?>>> getHandledPackets() {
         return Arrays.<Class<? extends Packet<?>>>asList(SPacketSpawnObject.class, SPacketTimeUpdate.class,
-                SPacketChangeGameState.class, SPacketChat.class, SPacketSoundEffect.class);
+                SPacketChangeGameState.class, SPacketChat.class);
     }
 
     /** Returning true lets the game handle the packet as usual. */
@@ -56,9 +55,6 @@ public class LiteModClientCommands implements OutboundChatFilter, Tickable, Pack
     public boolean handlePacket(INetHandler netHandler, Packet<?> packet) {
         if (packet instanceof SPacketSpawnObject) {
             EnchantCracker.onSpawnObject((SPacketSpawnObject) packet);
-            FishingPredictor.onSpawnObject((SPacketSpawnObject) packet);
-        } else if (packet instanceof SPacketSoundEffect) {
-            FishingPredictor.onSound((SPacketSoundEffect) packet);
         } else if (packet instanceof SPacketChat) {
             ReplyCommand.onChat(((SPacketChat) packet).getChatComponent());
         } else if (packet instanceof SPacketTimeUpdate) {
@@ -84,6 +80,7 @@ public class LiteModClientCommands implements OutboundChatFilter, Tickable, Pack
             TaskManager.abortTasks();
             TempRules.reset();
             EnchantCracker.reset();
+            FishingCracker.onDisconnect();
         }
         wasInWorld = inWorld;
         if (clock) {
@@ -93,7 +90,7 @@ public class LiteModClientCommands implements OutboundChatFilter, Tickable, Pack
         if (clock) {
             GhostBlockFix.tick(minecraft);
             Startup.tick(minecraft);
-            FishingPredictor.tick(minecraft);
+            FishingCracker.tick(minecraft);
             TimeCommand.tick(minecraft.world);
             WeatherCommand.tick(minecraft.world);
         }

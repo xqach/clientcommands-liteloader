@@ -3,5 +3,9 @@
   "minVersion": "0.7",
   "package": "net.earthcomputer.clientcommands.mixin",
   "compatibilityLevel": "JAVA_8",
-  "client": ["MixinTabCompleter"]
+  "client": [
+    "MixinTabCompleter",
+    "MixinNetHandlerPlayClient",
+    "MixinItemFishingRod"
+  ]
 }
