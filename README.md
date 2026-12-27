@@ -1,7 +1,6 @@
 # clientcommands for LiteLoader 1.12.2
 
-Unofficial LiteLoader port of [Earthcomputer's clientcommands](https://github.com/Earthcomputer/clientcommands), with some features from newer versions rewritten for 1.12.2. Please do not report bugs in this port to the original author.
-
+Unofficial LiteLoader port of [Earthcomputer's clientcommands](https://github.com/Earthcomputer/clientcommands), with some features from newer versions rewritten for 1.12.2.
 ## Commands
 
 `/chelp` lists them in game.
