@@ -1,0 +1,35 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle.liteloader'
+
+version = '0.10.0'
+archivesBaseName = 'clientcommands'
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    version = '1.12.2'
+    mappings = 'snapshot_20171003'
+    runDir = 'run'
+}
+
+litemod {
+    json {
+        name = 'clientcommands'
+        version = project.version
+        mcversion = '1.12.2'
+        revision = 13
+        mixinConfigs = ['mixins.clientcommands.json']
+        author = 'Earthcomputer (LiteLoader port)'
+    }
+}
+
+jar {
+    from litemod.outputs
+}
