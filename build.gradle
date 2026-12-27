@@ -9,7 +9,7 @@ buildscript {
 }
 apply plugin: 'net.minecraftforge.gradle.liteloader'
 
-version = '0.10.0'
+version = '0.11.0'
 archivesBaseName = 'clientcommands'
 sourceCompatibility = targetCompatibility = '1.8'
 
