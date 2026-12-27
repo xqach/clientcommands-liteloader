@@ -3,6 +3,8 @@
 Unofficial LiteLoader port of [Earthcomputer's clientcommands](https://github.com/Earthcomputer/clientcommands), with some features from newer versions rewritten for 1.12.2.
 ## Commands
 
+See the [wiki](https://github.com/xqach/clientcommands-liteloader/wiki) for all commands.
+
 `/chelp` lists them in game.
 
 `/cabort /calias /cbook /ccalc /ccalcstack /ccrackrng /cenchant /cfind /cfindblock /cfinditem /cfish /cgetdata /chelp /clook /cnote /cping /cpos /crelog /crender /creply /cshrug /csignsearch /cstartup /ctemprule /ctime /cweather`
