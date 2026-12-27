@@ -7,7 +7,7 @@ See the [wiki](https://github.com/xqach/clientcommands-liteloader/wiki) for all 
 
 `/chelp` lists them in game.
 
-`/cabort /calias /cbook /ccalc /ccalcstack /ccrackrng /cenchant /cfind /cfindblock /cfinditem /cfish /cgetdata /chelp /clook /cnote /cping /cpos /crelog /crender /creply /cshrug /csignsearch /cstartup /ctemprule /ctime /cweather`
+`/cabort /calias /cbook /ccalc /ccalcstack /ccrackrng /cenchant /cfind /cfindblock /cfinditem /cfish (WIP) /cgetdata /chelp /clook /cnote /cping /cpos /crelog /crender /creply /cshrug /csignsearch /cstartup /ctemprule /ctime /cweather`
 
 Some of them give an advantage that servers may forbid. Check the rules first.
 
